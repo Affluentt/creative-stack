@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video review</title>
+<style>
+  :root { --navy:#1C1C42; --coral:#EA5F54; --cream:#FFF5EF; --grey:#7E7E7E; --line:#E8E1DB; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Poppins", system-ui, sans-serif; color:var(--navy); background:#fff; }
+  header { display:flex; align-items:center; gap:16px; padding:14px 22px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; }
+  header select, header button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  main { display:grid; grid-template-columns: 440px 1fr; gap:22px; padding:22px; }
+  .stage { position:relative; width:440px; }
+  video { width:440px; height:782px; background:#000; border-radius:14px; display:block; }
+  #box { position:absolute; border:3px solid var(--coral); border-radius:6px; pointer-events:none; display:none; }
+  #hit { position:absolute; inset:0; cursor:crosshair; }
+  .controls { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+  .controls button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
+  .controls .t { font-variant-numeric: tabular-nums; font-weight:600; min-width:120px; }
+  .timeline { position:relative; height:46px; margin-top:12px; border-radius:8px; overflow:hidden; background:var(--cream); cursor:pointer; }
+  .seg { position:absolute; top:0; bottom:0; border-right:2px solid #fff; display:flex; align-items:flex-end; padding:4px; font-size:10px; color:var(--navy); background:#F6E6DC; }
+  .seg:nth-child(odd){ background:#FBEFE7; }
+  .play { position:absolute; top:0; bottom:0; width:2px; background:var(--coral); }
+  .pin { position:absolute; top:2px; width:10px; height:10px; border-radius:50%; background:var(--coral); border:2px solid #fff; transform:translateX(-5px); }
+  .pin.done { background:#9CA3AF; }
+  .side h2 { font-size:15px; margin:0 0 8px; }
+  form { display:flex; flex-direction:column; gap:8px; padding:14px; border:1px solid var(--line); border-radius:12px; }
+  form .meta { font-size:13px; color:var(--grey); }
+  textarea { font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; min-height:80px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .chip { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); cursor:pointer; }
+  .chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .primary { background:var(--coral); color:#fff; border:none; padding:10px 16px; border-radius:999px; font-weight:700; cursor:pointer; }
+  ul { list-style:none; padding:0; margin:14px 0 0; display:flex; flex-direction:column; gap:8px; }
+  li { padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; display:flex; gap:10px; align-items:flex-start; }
+  li .ts { font-weight:700; cursor:pointer; min-width:64px; font-variant-numeric: tabular-nums; }
+  li .shot { color:var(--grey); font-size:12px; }
+  li.done { opacity:.55; }
+  li .act { margin-left:auto; display:flex; gap:6px; }
+  li .act button { font-size:12px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  .hint { font-size:12px; color:var(--grey); margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Video review</h1>
+  <select id="cut"></select>
+  <span id="round" style="color:var(--grey);font-size:13px"></span>
+  <button id="export">Export notes (JSON)</button>
+</header>
+<main>
+  <div>
+    <div class="stage">
+      <video id="v" playsinline></video>
+      <div id="box"></div>
+      <div id="hit" title="Click to note this moment. Drag to mark an area."></div>
+    </div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <button id="b10">−10f</button><button id="b1">−1f</button><button id="f1">+1f</button><button id="f10">+10f</button>
+      <span class="t" id="time">0:00.00 · f0</span>
+      <span id="shotname" style="color:var(--grey)"></span>
+    </div>
+    <div class="timeline" id="tl"></div>
+    <div class="hint">Click the video (or the timeline) to pause at a moment; drag on the video to draw a box. Frame buttons step one frame at 30 fps.</div>
+  </div>
+  <div class="side">
+    <h2>Note at this moment</h2>
+    <form id="f">
+      <div class="meta" id="fmeta">No moment selected yet.</div>
+      <div class="row">
+        <span class="chip on" data-k="picture">Picture</span><span class="chip" data-k="voice">Voice / line</span><span class="chip" data-k="text">Caption / text</span><span class="chip" data-k="timing">Timing / cut</span><span class="chip" data-k="other">Other</span>
+      </div>
+      <textarea id="note" placeholder="What's wrong, and what you want instead. E.g. “her hand covers the pillow; keep the pillow visible.”"></textarea>
+      <div class="row"><button class="primary" type="submit">Save note</button><button type="button" id="clearbox" class="chip">Clear box</button></div>
+    </form>
+    <h2 style="margin-top:18px">Notes this round</h2>
+    <ul id="list"></ul>
+  </div>
+</main>
+<script>
+const FPS = 30;
+const v = document.getElementById('v'), tl = document.getElementById('tl'), box = document.getElementById('box'), hit = document.getElementById('hit');
+let state = {cuts:[], notes:[]}, cutName = '', timeline = null, kind = 'picture', pending = null, drag = null;
+
+const fmt = t => { const m = Math.floor(t/60), s = (t%60); return `${m}:${s.toFixed(2).padStart(5,'0')} · f${Math.round(t*FPS)}`; };
+const shotAt = t => (timeline?.shots||[]).find(s => t >= s.start && t < s.end);
+
+async function load() {
+  state = await (await fetch('/api/state')).json();
+  const sel = document.getElementById('cut'); sel.innerHTML = '';
+  state.cuts.forEach(c => { const o = document.createElement('option'); o.value = c.name; o.textContent = c.name; sel.appendChild(o); });
+  document.getElementById('round').textContent = `${state.output} · round ${state.round} · ${state.notes.length} notes`;
+  if (!cutName && state.cuts[0]) cutName = state.cuts[0].name;
+  sel.value = cutName; await pickCut(); renderList();
+}
+async function pickCut() {
+  const c = state.cuts.find(x => x.name === cutName); if (!c) return;
+  v.src = c.video; timeline = c.timeline ? await (await fetch(c.timeline)).json() : null; drawTimeline();
+}
+function drawTimeline() {
+  tl.querySelectorAll('.seg,.pin').forEach(e => e.remove());
+  const dur = timeline?.duration || v.duration || 1;
+  (timeline?.shots||[]).forEach(s => { const d = document.createElement('div'); d.className = 'seg'; d.style.left = (s.start/dur*100)+'%'; d.style.width = ((s.end-s.start)/dur*100)+'%'; d.textContent = s.id.replace('shot-',''); d.title = `${s.id} · ${s.purpose}`; tl.appendChild(d); });
+  state.notes.filter(n => n.cut === cutName).forEach(n => { const p = document.createElement('div'); p.className = 'pin' + (n.status === 'done' ? ' done' : ''); p.style.left = (n.time/dur*100)+'%'; p.title = n.note; tl.appendChild(p); });
+  let pl = tl.querySelector('.play'); if (!pl) { pl = document.createElement('div'); pl.className = 'play'; tl.appendChild(pl); }
+}
+function tick() {
+  const t = v.currentTime; document.getElementById('time').textContent = fmt(t);
+  const s = shotAt(t); document.getElementById('shotname').textContent = s ? `${s.id} · ${s.purpose}` : '';
+  const dur = timeline?.duration || v.duration || 1; const pl = tl.querySelector('.play'); if (pl) pl.style.left = (t/dur*100)+'%';
+  requestAnimationFrame(tick);
+}
+function selectMoment(extraBox) {
+  v.pause(); const t = v.currentTime; const s = shotAt(t);
+  pending = {cut: cutName, time: +t.toFixed(3), frame: Math.round(t*FPS), shot: s ? s.id : null, box: extraBox || null};
+  document.getElementById('fmeta').textContent = `${cutName} · ${fmt(t)}${s ? ' · ' + s.id + ' (' + s.purpose + ')' : ''}${extraBox ? ' · box marked' : ''}`;
+}
+hit.addEventListener('mousedown', e => { const r = hit.getBoundingClientRect(); drag = {x: e.clientX - r.left, y: e.clientY - r.top, r}; });
+hit.addEventListener('mousemove', e => { if (!drag) return; const x = e.clientX - drag.r.left, y = e.clientY - drag.r.top; const l = Math.min(x, drag.x), tp = Math.min(y, drag.y), w = Math.abs(x - drag.x), h = Math.abs(y - drag.y); if (w > 6 && h > 6) { box.style.display = 'block'; box.style.left = l+'px'; box.style.top = tp+'px'; box.style.width = w+'px'; box.style.height = h+'px'; } });
+window.addEventListener('mouseup', e => { if (!drag) return; const r = drag.r; const x = e.clientX - r.left, y = e.clientY - r.top; const w = Math.abs(x - drag.x), h = Math.abs(y - drag.y); let b = null; if (w > 6 && h > 6) b = {x: +(Math.min(x,drag.x)/r.width).toFixed(3), y: +(Math.min(y,drag.y)/r.height).toFixed(3), w: +(w/r.width).toFixed(3), h: +(h/r.height).toFixed(3)}; else { box.style.display = 'none'; } drag = null; selectMoment(b); });
+tl.addEventListener('click', e => { const r = tl.getBoundingClientRect(); const dur = timeline?.duration || v.duration || 1; v.currentTime = (e.clientX - r.left)/r.width*dur; selectMoment(null); });
+document.getElementById('play').onclick = () => v.paused ? v.play() : v.pause();
+const step = n => { v.pause(); v.currentTime = Math.max(0, v.currentTime + n/FPS); selectMoment(pending?.box || null); };
+document.getElementById('b10').onclick = () => step(-10); document.getElementById('b1').onclick = () => step(-1); document.getElementById('f1').onclick = () => step(1); document.getElementById('f10').onclick = () => step(10);
+document.getElementById('clearbox').onclick = () => { box.style.display = 'none'; if (pending) pending.box = null; };
+document.querySelectorAll('.chip[data-k]').forEach(c => c.onclick = () => { document.querySelectorAll('.chip[data-k]').forEach(x => x.classList.remove('on')); c.classList.add('on'); kind = c.dataset.k; });
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault(); const note = document.getElementById('note').value.trim(); if (!pending || !note) return alert('Pick a moment and write a note.');
+  await fetch('/api/feedback', {method:'POST', body: JSON.stringify({...pending, kind, note})});
+  document.getElementById('note').value = ''; box.style.display = 'none'; await load();
+};
+async function setStatus(id, status) { await fetch('/api/feedback/update', {method:'POST', body: JSON.stringify({id, status})}); await load(); }
+async function del(id) { if (confirm('Delete this note?')) { await fetch('/api/feedback/delete', {method:'POST', body: JSON.stringify({id})}); await load(); } }
+function renderList() {
+  const ul = document.getElementById('list'); ul.innerHTML = '';
+  state.notes.filter(n => n.cut === cutName).sort((a,b) => a.time - b.time).forEach(n => {
+    const li = document.createElement('li'); if (n.status === 'done') li.classList.add('done');
+    li.innerHTML = `<span class="ts">${fmt(n.time).split(' · ')[0]}</span><div><div>${n.note}</div><div class="shot">${n.shot || ''} · ${n.kind}${n.box ? ' · box' : ''} · ${n.status}</div></div><div class="act"></div>`;
+    li.querySelector('.ts').onclick = () => { v.currentTime = n.time; v.pause(); if (n.box) { box.style.display='block'; box.style.left=(n.box.x*440)+'px'; box.style.top=(n.box.y*782)+'px'; box.style.width=(n.box.w*440)+'px'; box.style.height=(n.box.h*782)+'px'; } };
+    const act = li.querySelector('.act');
+    const b1 = document.createElement('button'); b1.textContent = n.status === 'done' ? 'Reopen' : 'Done'; b1.onclick = () => setStatus(n.id, n.status === 'done' ? 'open' : 'done'); act.appendChild(b1);
+    const b2 = document.createElement('button'); b2.textContent = 'Delete'; b2.onclick = () => del(n.id); act.appendChild(b2);
+    ul.appendChild(li);
+  });
+  drawTimeline();
+}
+document.getElementById('cut').onchange = async e => { cutName = e.target.value; await pickCut(); renderList(); };
+document.getElementById('export').onclick = () => { const a = document.createElement('a'); a.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(state.notes, null, 1)); a.download = `feedback_round${state.round}.json`; a.click(); };
+v.addEventListener('loadedmetadata', drawTimeline);
+load(); tick();
+</script>
+</body>
+</html>

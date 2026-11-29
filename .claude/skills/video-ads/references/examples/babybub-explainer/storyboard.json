@@ -1,0 +1,786 @@
+{
+ "brand": "babybub",
+ "output_name": "ugc-pillow-01",
+ "approved": {
+  "gate_a": "2026-11-23, user: breakdown + script v1 approved, variant B for shots 3-5"
+ },
+ "models": {
+  "frame": "nano-banana-pro",
+  "video": "google/gemini-omni-flash-1-2",
+  "voice": "elevenlabs (pick at VO step)",
+  "video_compare": "bytedance/seedance-2-5 (63 cr/s 720p, min 4 s) vs google/gemini-omni-flash-1-2 (9 cr/s 720p)"
+ },
+ "delivery": "9:16 first; captions, CTA pill and any text are edit layers, never in clips",
+ "style_frame": {
+  "id": "style-01",
+  "purpose": "lock the illustration look for shots 01-06; approved before any other still",
+  "prompt": "Flat 2D vector-style illustration, soft matte shading, no outlines. A pregnant woman with long dark navy hair, light warm skin, wearing a coral #EA5F54 fitted top and navy #1C1C42 leggings, lies on her left side on a white bed under a cream #FFF5EF blanket, one hand pressed to her lower back, eyes closed with a slight wince. Top-down three-quarter view. Background a plain pale cream #FFF5EF room with a white pillow. Soft warm palette: cream, white, coral, navy, peach skin. Calm editorial children's-book illustration style, minimal detail, generous negative space. Vertical 9:16 composition. No text, no logo, no watermark.",
+  "refs": [],
+  "aspect_ratio": "9:16",
+  "resolution": "2K",
+  "est_credits": 18,
+  "versions": [
+   {
+    "kind": "frame",
+    "file": "frames/style-01_v1.png",
+    "model": "nano-banana-pro",
+    "credits": 18.0,
+    "refs": [],
+    "at": "2026-11-23T16:27"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "shot-01",
+   "start": 0.0,
+   "duration": 3.5,
+   "purpose": "hook",
+   "format": "illustration",
+   "vo": "Pregnant, sleeping on your side, and your back still aches by morning?",
+   "frame": {
+    "prompt": "Same illustration style and same character as the reference: she lies on her left side under the cream blanket, hand pressed to her lower back, eyes closed, slight wince. Top-down three-quarter view of the bed. Keep palette, line and shading identical. Vertical 9:16. No text.",
+    "refs": [
+     "style-01"
+    ],
+    "use_style_frame_as_is": true
+   },
+   "clip": {
+    "prompt": "Subtle animation of a flat illustration: her chest rises and falls slowly, the hand on her back presses gently, blanket edge shifts a little. Camera static. Loopable, calm, no cuts.",
+    "seconds": 6,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-01_v1.png",
+     "model": "copy of style-01_v1",
+     "credits": 0,
+     "at": "2026-11-23T16:28"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-01_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 6,
+     "resolution": "720p",
+     "from_frame": "shot-01_v1.png",
+     "credits": 54.0,
+     "at": "2026-11-23T16:50"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-01_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 6,
+     "resolution": "720p",
+     "from_frame": "shot-01_v1.png",
+     "credits": 378.0,
+     "at": "2026-11-23T17:13"
+    }
+   ],
+   "timeline": {
+    "vo_start": 0.0,
+    "vo_end": 4.18,
+    "slot": 4.94
+   }
+  },
+  {
+   "id": "shot-02",
+   "start": 3.5,
+   "duration": 6.9,
+   "purpose": "problem",
+   "format": "illustration",
+   "vo": "Your bump pulls forward toward the mattress, and your spine follows it. Your lower back spends the whole night holding on.",
+   "frame": {
+    "prompt": "Same illustration style and same character as the reference image. Side view at mattress level: she lies on her left side facing the viewer, head on a white pillow, knees bent. Her pregnant bump hangs down toward the white mattress with nothing under it, and her top hand presses into her lower back; face tired, eyes closed. Plain pale cream background, white sheet. No lines, no arrows, no diagram, no text. Vertical 9:16, figure in the lower half.",
+    "refs": [
+     "style-01"
+    ],
+    "note": "v1 had a baked-in diagram line (02) / read as lying on her back (05); v2 drops all overlays, drawn in the edit instead"
+   },
+   "clip": {
+    "prompt": "Subtle animation of a flat illustration: she breathes slowly, her bump settles a little further toward the mattress, the hand on her lower back presses gently. Camera static. Calm, no cuts. No lines, no arrows, no diagrams, no text.",
+    "seconds": 7,
+    "sound": false,
+    "note": "omni v1 drew its own flickering dotted spine + arrows from the old prompt; v2 prompt has no diagram wording"
+   },
+   "on_screen": "captions + spine line drawn as an edit layer",
+   "status": "approved",
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-02_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "style-01"
+     ],
+     "at": "2026-11-23T16:29"
+    },
+    {
+     "kind": "frame",
+     "file": "frames/shot-02_v2.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "style-01"
+     ],
+     "at": "2026-11-23T16:40"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-02_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 7,
+     "resolution": "720p",
+     "from_frame": "shot-02_v2.png",
+     "credits": 63.0,
+     "at": "2026-11-23T16:52"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-02_omni_v2.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 7,
+     "resolution": "720p",
+     "from_frame": "shot-02_v2.png",
+     "credits": 63.0,
+     "at": "2026-11-23T17:03"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-02_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 7,
+     "resolution": "720p",
+     "from_frame": "shot-02_v2.png",
+     "credits": 441.0,
+     "at": "2026-11-23T17:16"
+    }
+   ],
+   "timeline": {
+    "vo_start": 4.94,
+    "vo_end": 10.98,
+    "slot": 6.46
+   }
+  },
+  {
+   "id": "shot-03",
+   "start": 10.4,
+   "duration": 2.0,
+   "purpose": "pivot",
+   "format": "illustration",
+   "vo": "There's a study on this.",
+   "frame": {
+    "prompt": "Same illustration style and same character as the reference. Front-on: she sits cross-legged on the bed in the coral top and navy leggings, one hand on her lower back, looking slightly down, tired. Small motion marks near the hip. Plain cream background. Vertical 9:16. No text.",
+    "refs": [
+     "style-01"
+    ]
+   },
+   "clip": {
+    "prompt": "Subtle animation: she shifts her weight and looks up toward camera, a small sigh. Camera static.",
+    "seconds": 3,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-03_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "style-01"
+     ],
+     "at": "2026-11-23T16:30"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-03_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 3,
+     "resolution": "720p",
+     "from_frame": "shot-03_v1.png",
+     "credits": 27.0,
+     "at": "2026-11-23T16:53"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-03_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 4,
+     "resolution": "720p",
+     "from_frame": "shot-03_v1.png",
+     "credits": 252.0,
+     "at": "2026-11-23T17:20"
+    }
+   ],
+   "timeline": {
+    "vo_start": 11.4,
+    "vo_end": 12.42,
+    "slot": 1.62
+   }
+  },
+  {
+   "id": "shot-04",
+   "start": 12.4,
+   "duration": 5.6,
+   "purpose": "proof",
+   "format": "screen-capture",
+   "vo": "Ninety-two women slept with a small wedge under the bump, lifting it level with the body.",
+   "frame": {
+    "source": "edit",
+    "note": "PubMed abstract page for PMID 2529841 captured as a screenshot in the edit (real page, blurred surround), slow push-in. No generation."
+   },
+   "clip": {
+    "source": "edit",
+    "motion": "slow push + drift in Remotion"
+   },
+   "on_screen": "captions over the abstract",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 13.02,
+    "vo_end": 18.66,
+    "slot": 5.64
+   }
+  },
+  {
+   "id": "shot-05",
+   "start": 18.0,
+   "duration": 5.9,
+   "purpose": "mechanism",
+   "format": "illustration",
+   "vo": "They reported less back pain that week. Physios call it supported side sleeping.",
+   "frame": {
+    "prompt": "Same illustration style and same character as the reference image. Side view at mattress level, mirroring the previous pose but comfortable: she lies on her LEFT SIDE facing the viewer, head on a white pillow, knees bent, clearly not on her back. A small cream wedge-shaped pillow sits on the mattress directly under her pregnant bump, holding it up level. Her top hand rests relaxed on the bump, face calm, eyes closed, soft smile. Plain pale cream background, white sheet. No lines, no arrows, no diagram, no text. Vertical 9:16, figure in the lower half.",
+    "refs": [
+     "style-01"
+    ],
+    "note": "v1 had a baked-in diagram line (02) / read as lying on her back (05); v2 drops all overlays, drawn in the edit instead"
+   },
+   "clip": {
+    "prompt": "Subtle animation: slow breathing, the relaxed hand settles on the bump, a soft calm. Camera static.",
+    "seconds": 6,
+    "sound": false
+   },
+   "on_screen": "captions + spine line drawn as an edit layer",
+   "status": "approved",
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-05_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "style-01"
+     ],
+     "at": "2026-11-23T16:31"
+    },
+    {
+     "kind": "frame",
+     "file": "frames/shot-05_v2.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "style-01"
+     ],
+     "at": "2026-11-23T16:39"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-05_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 6,
+     "resolution": "720p",
+     "from_frame": "shot-05_v2.png",
+     "credits": 54.0,
+     "at": "2026-11-23T16:54"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-05_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 6,
+     "resolution": "720p",
+     "from_frame": "shot-05_v2.png",
+     "credits": 378.0,
+     "at": "2026-11-23T17:23"
+    }
+   ],
+   "timeline": {
+    "vo_start": 18.66,
+    "vo_end": 24.12,
+    "slot": 5.46
+   }
+  },
+  {
+   "id": "shot-06",
+   "start": 23.9,
+   "duration": 3.9,
+   "purpose": "agitate",
+   "format": "illustration-split",
+   "vo": "A pile of pillows can't hold that. And a giant U-pillow just takes over the bed.",
+   "frame": {
+    "prompt": "Same illustration style and same character as the reference. Two stacked panels divided by a thin navy line, top-down view of a bed in each. Top panel: she lies surrounded by five loose white pillows scattered around her, still holding her back, uncomfortable. Bottom panel: she lies inside a huge grey U-shaped body pillow that fills the whole bed, a second person pushed to the far edge of the mattress; she still holds her back. Plain cream background. Vertical 9:16. No text.",
+    "refs": [
+     "style-01"
+    ]
+   },
+   "clip": {
+    "prompt": "Subtle animation: in the top panel a pillow slips away from her; in the bottom panel the partner shifts toward the edge. Camera static.",
+    "seconds": 7,
+    "sound": false
+   },
+   "on_screen": "captions on the divider",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 24.12,
+    "vo_end": 29.92,
+    "slot": 5.8
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-06_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "style-01"
+     ],
+     "at": "2026-11-23T16:32"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-06_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 7,
+     "resolution": "720p",
+     "from_frame": "shot-06_v1.png",
+     "credits": 63.0,
+     "at": "2026-11-23T16:55"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-06_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 7,
+     "resolution": "720p",
+     "from_frame": "shot-06_v1.png",
+     "credits": 441.0,
+     "at": "2026-11-23T17:27"
+    }
+   ]
+  },
+  {
+   "id": "shot-07",
+   "start": 27.8,
+   "duration": 3.4,
+   "purpose": "reveal",
+   "format": "real-broll",
+   "vo": "Bub's Maternity Pillow does it with two small wedges.",
+   "frame": {
+    "prompt": "Candid smartphone photo, slightly grainy, warm bedside-lamp light in the evening. Close framing from the side at mattress level: a pregnant woman in a plain black bra top and black leggings lies on her left side on dusty-pink cotton sheets; the exact cream quilted two-wedge maternity pillow from the product reference is wedged under her bump, its waffle texture and tonal print visible; her hand rests on her belly. Real skin texture, no retouching, soft focus falloff, no text, no logo.",
+    "refs": [
+     "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-06.jpg"
+    ]
+   },
+   "clip": {
+    "prompt": "Handheld phone video, almost still: she breathes slowly, fingers move slightly on the belly, lamp light flickers faintly. No camera moves beyond tiny handheld drift.",
+    "seconds": 4,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 29.92,
+    "vo_end": 33.42,
+    "slot": 3.5
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-07_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-06.jpg"
+     ],
+     "at": "2026-11-23T16:33"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-07_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 4,
+     "resolution": "720p",
+     "from_frame": "shot-07_v1.png",
+     "credits": 36.0,
+     "at": "2026-11-23T16:56"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-07_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 4,
+     "resolution": "720p",
+     "from_frame": "shot-07_v1.png",
+     "credits": 252.0,
+     "at": "2026-11-23T17:08"
+    }
+   ]
+  },
+  {
+   "id": "shot-08",
+   "start": 31.1,
+   "duration": 4.1,
+   "purpose": "demo",
+   "format": "real-broll",
+   "vo": "One under your bump, one behind your back, and you adjust the width to fit you.",
+   "frame": {
+    "prompt": "Reproduce the EXACT product from the reference photos: Bub's Maternity Pillow, two rounded cream wedge cushions with a fine dimpled waffle-knit cover and a faint tonal 'babybub' print, joined by a narrow soft fabric strap with no buckle or hardware. Candid smartphone photo in soft morning window light with one warm sunbeam across white cotton sheets. View from behind and slightly above her waist: a pregnant woman in a black bra top and black leggings lies on her side; one wedge sits under her bump in front, the other rests against her lower back, the thin strap crossing low over her hip. Real fabric texture, natural skin, no text, no logo.",
+    "refs": [
+     "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-05.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-02.jpg"
+    ],
+    "note": "v1 invented a diamond-quilted pillow with a webbing strap and buckle; v2 leads with the product description and adds the product-only close-up ref"
+   },
+   "clip": {
+    "prompt": "Handheld phone video, almost still: her hand reaches back and nudges the rear wedge snug against her back, then rests. Tiny handheld drift.",
+    "seconds": 6,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 33.42,
+    "vo_end": 38.86,
+    "slot": 5.44
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-08_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-02.jpg"
+     ],
+     "at": "2026-11-23T16:34"
+    },
+    {
+     "kind": "frame",
+     "file": "frames/shot-08_v2.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-05.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-02.jpg"
+     ],
+     "at": "2026-11-23T16:41"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-08_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 6,
+     "resolution": "720p",
+     "from_frame": "shot-08_v2.png",
+     "credits": 54.0,
+     "at": "2026-11-23T16:57"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-08_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 6,
+     "resolution": "720p",
+     "from_frame": "shot-08_v2.png",
+     "credits": 378.0,
+     "at": "2026-11-23T17:30"
+    }
+   ]
+  },
+  {
+   "id": "shot-09",
+   "start": 35.2,
+   "duration": 3.4,
+   "purpose": "demo",
+   "format": "real-broll",
+   "vo": "So you stay on your side all night without thinking about it.",
+   "frame": {
+    "prompt": "Candid smartphone photo from the foot of the bed, wide: a pregnant woman asleep on her side in a black bra top and black leggings, full body visible, the exact cream quilted maternity pillow from the product reference around her waist, white sheets, a wooden headboard and two bedside lamps, soft evening light. Natural, unposed, no text, no logo.",
+    "refs": [
+     "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-01.jpg"
+    ]
+   },
+   "clip": {
+    "prompt": "Handheld phone video, almost still: slow breathing, one small sleepy adjustment of the knee. Tiny handheld drift.",
+    "seconds": 5,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 38.86,
+    "vo_end": 42.9,
+    "slot": 4.04
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-09_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-01.jpg"
+     ],
+     "at": "2026-11-23T16:35"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-09_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 5,
+     "resolution": "720p",
+     "from_frame": "shot-09_v1.png",
+     "credits": 45.0,
+     "at": "2026-11-23T16:59"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-09_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 5,
+     "resolution": "720p",
+     "from_frame": "shot-09_v1.png",
+     "credits": 315.0,
+     "at": "2026-11-23T17:36"
+    }
+   ]
+  },
+  {
+   "id": "shot-10",
+   "start": 38.6,
+   "duration": 3.4,
+   "purpose": "benefit-size",
+   "format": "real-broll",
+   "vo": "Compact enough to share the bed, and it adjusts as your bump grows.",
+   "frame": {
+    "prompt": "Candid smartphone photo in flat daytime light, a different bedroom with pale green walls: a different pregnant woman, dark hair tied up, in a sage-green tank top, lies on her side on a brown knit blanket with the exact cream quilted maternity pillow from the product reference at her waist; the other half of the bed is clearly empty beside her with a folded pillow and a shirt on it. Medium shot from the side. Natural, unposed, no text, no logo.",
+    "refs": [
+     "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-03.jpg"
+    ]
+   },
+   "clip": {
+    "prompt": "Handheld phone video, almost still: she rests a hand on the bump and settles. Tiny handheld drift.",
+    "seconds": 5,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 42.9,
+    "vo_end": 47.18,
+    "slot": 4.28
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-10_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-03.jpg"
+     ],
+     "at": "2026-11-23T16:36"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-10_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 5,
+     "resolution": "720p",
+     "from_frame": "shot-10_v1.png",
+     "credits": 45.0,
+     "at": "2026-11-23T17:00"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-10_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 5,
+     "resolution": "720p",
+     "from_frame": "shot-10_v1.png",
+     "credits": 315.0,
+     "at": "2026-11-23T17:43"
+    }
+   ]
+  },
+  {
+   "id": "shot-11",
+   "start": 42.0,
+   "duration": 2.6,
+   "purpose": "summary",
+   "format": "real-broll",
+   "vo": "Sleeping on your side, finally easy.",
+   "frame": {
+    "prompt": "Candid smartphone photo, soft daylight: the first woman asleep on her side under a light blue blanket on pink cotton sheets, face relaxed, the cream quilted maternity pillow from the product reference just visible at her waist above the blanket. Medium shot. Calm, no text, no logo.",
+    "refs": [
+     "intelligence/product-images/bub-s-maternity-pillow-01.jpg"
+    ]
+   },
+   "clip": {
+    "prompt": "Handheld phone video, almost still: slow breathing only. Tiny handheld drift.",
+    "seconds": 4,
+    "sound": false
+   },
+   "on_screen": "captions",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 47.18,
+    "vo_end": 50.1,
+    "slot": 2.92
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-11_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg"
+     ],
+     "at": "2026-11-23T16:37"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-11_omni_v1.mp4",
+     "model": "google/gemini-omni-flash-1-2",
+     "seconds": 4,
+     "resolution": "720p",
+     "from_frame": "shot-11_v1.png",
+     "credits": 36.0,
+     "at": "2026-11-23T17:02"
+    },
+    {
+     "kind": "clip",
+     "file": "clips/shot-11_seedance_v1.mp4",
+     "model": "bytedance/seedance-2-5",
+     "seconds": 4,
+     "resolution": "720p",
+     "from_frame": "shot-11_v1.png",
+     "credits": 252.0,
+     "at": "2026-11-23T17:47"
+    }
+   ]
+  },
+  {
+   "id": "shot-12",
+   "start": 44.6,
+   "duration": 3.2,
+   "purpose": "social-proof",
+   "format": "ugc-grid",
+   "vo": "Over 300,000 mamas sleep with Bub's.",
+   "frame": {
+    "prompt": "A 3 by 3 grid of nine vertical smartphone selfie photos, thin white gutters between them. Each cell: a different woman at home (bedrooms, living rooms, varied skin tones and ages 25-38, most visibly pregnant), smiling, holding up or hugging the exact two-wedge quilted maternity pillow from the product reference; three cells show it in cream, three in peach, three in turquoise. Mixed amateur phone lighting, candid. No text, no logos, no watermarks.",
+    "refs": [
+     "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-10.jpg",
+     "intelligence/product-images/blissful-sleep-bundle-12.jpg"
+    ]
+   },
+   "clip": {
+    "source": "edit",
+    "motion": "slow scale drift on the grid in Remotion"
+   },
+   "on_screen": "captions over the grid",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 50.1,
+    "vo_end": 53.1,
+    "slot": 3.0
+   },
+   "versions": [
+    {
+     "kind": "frame",
+     "file": "frames/shot-12_v1.png",
+     "model": "nano-banana-pro",
+     "credits": 18.0,
+     "refs": [
+      "intelligence/product-images/bub-s-maternity-pillow-01.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-10.jpg",
+      "intelligence/product-images/blissful-sleep-bundle-12.jpg"
+     ],
+     "at": "2026-11-23T16:38"
+    }
+   ]
+  },
+  {
+   "id": "shot-13",
+   "start": 47.8,
+   "duration": 2.8,
+   "purpose": "cta",
+   "format": "product",
+   "vo": "Try it for 90 nights, risk-free.",
+   "frame": {
+    "source": "catalog",
+    "path": "intelligence/product-images/blissful-sleep-bundle-05.jpg",
+    "note": "real product photo: pillow, cover zip and attachment on white sheets, hands only. Alternative with the model: -09."
+   },
+   "clip": {
+    "source": "edit",
+    "motion": "slow push in Remotion"
+   },
+   "on_screen": "captions; 'Shop now' coral pill",
+   "status": "approved",
+   "timeline": {
+    "vo_start": 53.1,
+    "vo_end": 55.24,
+    "slot": 2.74
+   }
+  }
+ ],
+ "cost_plan": {
+  "stills": "1 style frame + 11 generated frames (shots 01,02,03,05,06,07,08,09,10,11,12) = 12 x 18 = 216 credits",
+  "clips": "53 s of gemini-omni-flash-1-2 at 9 cr/s (720p) = 477 credits, before retries",
+  "voice": "~1-2 credits",
+  "retries": "budget one retry per shot"
+ },
+ "vo_versions": [
+  {
+   "file": "audio/vo_sarah_v1.mp3",
+   "voice": "sarah",
+   "model": "elevenlabs/text-to-speech-multilingual-v2",
+   "speed": 0.95,
+   "credits": 12.0,
+   "at": "2026-11-23T16:31"
+  }
+ ],
+ "vo_selected": "audio/vo_sarah_v1.trim.mp3",
+ "overlays": {
+  "shot-02": {
+   "path": "M 425 925 Q 565 1045 695 1080",
+   "arrow": "M 556 1348 L 556 1432 M 522 1398 L 556 1432 L 590 1398",
+   "delay": 10
+  }
+ },
+ "model_inputs": {
+  "bytedance/seedance-2-5": {
+   "generate_audio": false,
+   "output_format": "mp4"
+  }
+ }
+}

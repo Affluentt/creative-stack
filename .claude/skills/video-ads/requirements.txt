@@ -1,0 +1,6 @@
+# /video-ads Python tools. Install into the shared venv (outside the repo, so every workspace reuses it):
+#   python3 -m venv ~/.venvs/video-ads && ~/.venvs/video-ads/bin/pip install -r .claude/skills/video-ads/requirements.txt
+# Also needs ffmpeg on PATH: brew install ffmpeg
+# Run scene detection and transcription in separate processes: opencv and PyAV bundle different libavdevice builds.
+scenedetect[opencv]==0.6.7.1
+faster-whisper==1.2.1

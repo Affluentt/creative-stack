@@ -1,0 +1,319 @@
+{
+ "rows": [
+  {
+   "shot": "style-frame",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/style-01_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-01",
+   "kind": "frame",
+   "model": "copy of style-01_v1",
+   "file": "frames/shot-01_v1.png",
+   "credits": 0.0
+  },
+  {
+   "shot": "shot-01",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-01_omni_v1.mp4",
+   "credits": 54.0
+  },
+  {
+   "shot": "shot-01",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-01_seedance_v1.mp4",
+   "credits": 378.0
+  },
+  {
+   "shot": "shot-02",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-02_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-02",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-02_v2.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-02",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-02_omni_v1.mp4",
+   "credits": 63.0
+  },
+  {
+   "shot": "shot-02",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-02_omni_v2.mp4",
+   "credits": 63.0
+  },
+  {
+   "shot": "shot-02",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-02_seedance_v1.mp4",
+   "credits": 441.0
+  },
+  {
+   "shot": "shot-03",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-03_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-03",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-03_omni_v1.mp4",
+   "credits": 27.0
+  },
+  {
+   "shot": "shot-03",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-03_seedance_v1.mp4",
+   "credits": 252.0
+  },
+  {
+   "shot": "shot-05",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-05_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-05",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-05_v2.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-05",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-05_omni_v1.mp4",
+   "credits": 54.0
+  },
+  {
+   "shot": "shot-05",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-05_seedance_v1.mp4",
+   "credits": 378.0
+  },
+  {
+   "shot": "shot-06",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-06_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-06",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-06_omni_v1.mp4",
+   "credits": 63.0
+  },
+  {
+   "shot": "shot-06",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-06_seedance_v1.mp4",
+   "credits": 441.0
+  },
+  {
+   "shot": "shot-07",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-07_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-07",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-07_omni_v1.mp4",
+   "credits": 36.0
+  },
+  {
+   "shot": "shot-07",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-07_seedance_v1.mp4",
+   "credits": 252.0
+  },
+  {
+   "shot": "shot-08",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-08_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-08",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-08_v2.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-08",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-08_omni_v1.mp4",
+   "credits": 54.0
+  },
+  {
+   "shot": "shot-08",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-08_seedance_v1.mp4",
+   "credits": 378.0
+  },
+  {
+   "shot": "shot-09",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-09_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-09",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-09_omni_v1.mp4",
+   "credits": 45.0
+  },
+  {
+   "shot": "shot-09",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-09_seedance_v1.mp4",
+   "credits": 315.0
+  },
+  {
+   "shot": "shot-10",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-10_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-10",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-10_omni_v1.mp4",
+   "credits": 45.0
+  },
+  {
+   "shot": "shot-10",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-10_seedance_v1.mp4",
+   "credits": 315.0
+  },
+  {
+   "shot": "shot-11",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-11_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "shot-11",
+   "kind": "clip",
+   "model": "google/gemini-omni-flash-1-2",
+   "file": "clips/shot-11_omni_v1.mp4",
+   "credits": 36.0
+  },
+  {
+   "shot": "shot-11",
+   "kind": "clip",
+   "model": "bytedance/seedance-2-5",
+   "file": "clips/shot-11_seedance_v1.mp4",
+   "credits": 252.0
+  },
+  {
+   "shot": "shot-12",
+   "kind": "frame",
+   "model": "nano-banana-pro",
+   "file": "frames/shot-12_v1.png",
+   "credits": 18.0
+  },
+  {
+   "shot": "vo",
+   "kind": "voice",
+   "model": "elevenlabs/text-to-speech-multilingual-v2",
+   "file": "audio/vo_sarah_v1.mp3",
+   "credits": 12.0
+  }
+ ],
+ "by_category": {
+  "frames": 252.0,
+  "clips": 3942.0,
+  "voice": 12.0
+ },
+ "by_model": {
+  "nano-banana-pro": 252.0,
+  "copy of style-01_v1": 0.0,
+  "google/gemini-omni-flash-1-2": 540.0,
+  "bytedance/seedance-2-5": 3402.0,
+  "elevenlabs/text-to-speech-multilingual-v2": 12.0
+ },
+ "clip_compare": {
+  "shot-01": {
+   "google/gemini-omni-flash-1-2": 54.0,
+   "bytedance/seedance-2-5": 378.0
+  },
+  "shot-02": {
+   "google/gemini-omni-flash-1-2": 126.0,
+   "bytedance/seedance-2-5": 441.0
+  },
+  "shot-03": {
+   "google/gemini-omni-flash-1-2": 27.0,
+   "bytedance/seedance-2-5": 252.0
+  },
+  "shot-05": {
+   "google/gemini-omni-flash-1-2": 54.0,
+   "bytedance/seedance-2-5": 378.0
+  },
+  "shot-06": {
+   "google/gemini-omni-flash-1-2": 63.0,
+   "bytedance/seedance-2-5": 441.0
+  },
+  "shot-07": {
+   "google/gemini-omni-flash-1-2": 36.0,
+   "bytedance/seedance-2-5": 252.0
+  },
+  "shot-08": {
+   "google/gemini-omni-flash-1-2": 54.0,
+   "bytedance/seedance-2-5": 378.0
+  },
+  "shot-09": {
+   "google/gemini-omni-flash-1-2": 45.0,
+   "bytedance/seedance-2-5": 315.0
+  },
+  "shot-10": {
+   "google/gemini-omni-flash-1-2": 45.0,
+   "bytedance/seedance-2-5": 315.0
+  },
+  "shot-11": {
+   "google/gemini-omni-flash-1-2": 36.0,
+   "bytedance/seedance-2-5": 252.0
+  }
+ },
+ "total_credits": 4206.0,
+ "total_usd": 21.03
+}
