@@ -86,7 +86,10 @@ brands/<brand>/generation/video-ads/
 3. **Storyboard.** Write `storyboard.json`: per shot the VO, a frame prompt and refs, a
    clip prompt and seconds, what is edit-built instead, and the models. Talking-head
    formats follow `references/formats/ai-ugc.md` (base image, pace split, per-scene
-   variation).
+   variation). Optional edit fields the timeline reads: top-level `brand_colors`
+   (navy/coral/cream/white/font/label_font), `cta` (`text`, `start`), `default_motion`
+   (`push` | `reveal` | `none`) and `overlays`; per shot `motion` and `labels`
+   (`[{text, x, y, size, style: marker|pill, delay, color, rotate}]` in 1080x1920 space).
 4. **Frames (paid, cheap).** `generate-frame.py --shot style-01` first for any
    illustrated format; approve it before the rest. Then one frame per generated shot.
    Review each against its prompt; redo with a corrected prompt, never a blind retry.
@@ -123,6 +126,7 @@ All run from the project root with the output folder as the first argument.
 |---|---|
 | `generate-frame.py --shot <id>` | one start frame via Nano Banana Pro (18 cr) |
 | `generate-vo.py --voice <name>` | whole-script VO via ElevenLabs on KIE (12 cr/1k chars) |
+| `align-vo.py <out> audio/<stem>` | transcribe the VO and align words to shots → `<stem>.align.json` (run with the venv python) |
 | `trim-dead-air.py audio/<stem>` | shorten silences ≥0.5 s to 0.3 s, shift alignment |
 | `build-timeline.py [--clips <tag>]` | storyboard + alignment → `edit/timeline[_tag].json` |
 | `generate-clip.py --shot <id> --model <id>` | one clip from the newest frame |

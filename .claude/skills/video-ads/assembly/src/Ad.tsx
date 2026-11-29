@@ -1,17 +1,22 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Poppins";
+import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
 
 const { fontFamily } = loadFont("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] });
+const { fontFamily: handFamily } = loadCaveat("normal", { weights: ["600", "700"], subsets: ["latin"] });
 
+// A label is an editable on-screen word or phrase, positioned in 1080x1920 space.
+// "marker" = handwritten, "pill" = a dark rounded pill (commands, paths, prices).
+export type Label = { text: string; x: number; y: number; size?: number; style?: "marker" | "pill"; delay?: number; color?: string; rotate?: number };
 export type Shot = {
   id: string; start: number; end: number; kind: "video" | "image" | "card"; src?: string; card?: string;
-  purpose: string; vo: string; overlay?: Overlay | null; motion: "push" | "none";
+  purpose: string; vo: string; overlay?: Overlay | null; labels?: Label[]; motion: "push" | "reveal" | "none";
 };
 export type Timeline = {
   fps: number; width: number; height: number; duration: number;
   vo: { src: string };
-  brand: { navy: string; coral: string; cream: string; white: string; font: string };
+  brand: { navy: string; coral: string; cream: string; white: string; font: string; label_font?: string };
   captions: { text: string; start: number; end: number }[];
   cta: { text: string; start: number };
   study_card: { title: string; meta: string; lines: string[] };
@@ -25,11 +30,14 @@ const Visual: React.FC<{ shot: Shot; tl: Timeline }> = ({ shot, tl }) => {
   const len = Math.max(1, sec(shot.end - shot.start, fps));
   const scale = shot.motion === "push" ? interpolate(frame, [0, len], [1.0, 1.06], { extrapolateRight: "clamp" }) : 1;
   const fade = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  // "reveal": a whiteboard-style wipe, left to right over ~0.7 s, then a barely-there drift.
+  const wipe = shot.motion === "reveal" ? interpolate(frame, [0, 20], [0, 100], { extrapolateRight: "clamp" }) : 100;
+  const drift = shot.motion === "reveal" ? interpolate(frame, [0, len], [1.0, 1.015], { extrapolateRight: "clamp" }) : scale;
   if (shot.kind === "video" && shot.src) {
     return <OffthreadVideo src={staticFile(shot.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover", opacity: fade }} />;
   }
   if (shot.kind === "image" && shot.src) {
-    return <Img src={staticFile(shot.src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${scale})`, opacity: fade }} />;
+    return <Img src={staticFile(shot.src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${drift})`, opacity: shot.motion === "reveal" ? 1 : fade, clipPath: `inset(0 ${100 - wipe}% 0 0)` }} />;
   }
   if (shot.card === "study") return <StudyCard tl={tl} />;
   return <AbsoluteFill style={{ background: tl.brand.cream }} />;
@@ -41,7 +49,6 @@ const StudyCard: React.FC<{ tl: Timeline }> = ({ tl }) => {
   return (
     <AbsoluteFill style={{ background: "#F3F4F6", justifyContent: "center", alignItems: "center" }}>
       <div style={{ width: 920, background: "#fff", borderRadius: 18, padding: "56px 60px", boxShadow: "0 30px 80px rgba(0,0,0,0.12)", transform: `scale(${push})`, fontFamily }}>
-        <div style={{ fontSize: 22, letterSpacing: 2, color: "#6B7280", fontWeight: 600 }}>PUBMED · PMID 2529841</div>
         <div style={{ fontSize: 38, lineHeight: "48px", fontWeight: 700, color: "#111827", marginTop: 18 }}>{tl.study_card.title}</div>
         <div style={{ fontSize: 24, lineHeight: "34px", color: "#4B5563", marginTop: 16 }}>{tl.study_card.meta}</div>
         <div style={{ height: 2, background: "#E5E7EB", margin: "28px 0" }} />
@@ -70,6 +77,34 @@ const Spine: React.FC<{ overlay: Overlay; coral: string; navy: string }> = ({ ov
   );
 };
 
+// Labels: each one pops in after its own delay (seconds from the shot start) and stays until the shot ends.
+const Labels: React.FC<{ labels: Label[]; tl: Timeline }> = ({ labels, tl }) => {
+  const frame = useCurrentFrame(); const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      {labels.map((l, i) => {
+        const from = sec(l.delay ?? 0.5, fps);
+        const on = interpolate(frame - from, [0, 7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        const pop = interpolate(frame - from, [0, 7], [0.85, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        if (frame < from) return null;
+        const size = l.size ?? 64;
+        const pill = l.style === "pill";
+        return (
+          <div key={i} style={{
+            position: "absolute", left: l.x, top: l.y, opacity: on,
+            transform: `scale(${pop}) rotate(${l.rotate ?? (pill ? 0 : -2)}deg)`, transformOrigin: "left center",
+            fontFamily: pill ? "ui-monospace, Menlo, monospace" : handFamily,
+            fontWeight: pill ? 600 : 700, fontSize: pill ? size * 0.78 : size, lineHeight: 1.1, whiteSpace: "nowrap",
+            color: pill ? tl.brand.white : (l.color ?? tl.brand.navy),
+            background: pill ? tl.brand.navy : "transparent",
+            padding: pill ? "14px 30px" : 0, borderRadius: pill ? 16 : 0,
+          }}>{l.text}</div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 const Captions: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const t = frame / fps;
   const cap = tl.captions.find((c) => t >= c.start && t < c.end);
@@ -90,9 +125,10 @@ const Cta: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const from = sec(tl.cta.start, fps);
   if (frame < from) return null;
   const s = interpolate(frame - from, [0, 8], [0.8, 1], { extrapolateRight: "clamp" });
+  const long = tl.cta.text.length > 18;          // URLs and long lines shrink to stay inside the safe width
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 170 }}>
-      <div style={{ background: tl.brand.coral, color: tl.brand.white, fontFamily, fontWeight: 700, fontSize: 56, padding: "22px 64px", borderRadius: 999, transform: `scale(${s})` }}>{tl.cta.text}</div>
+      <div style={{ background: tl.brand.coral, color: tl.brand.white, fontFamily, fontWeight: 700, fontSize: long ? 38 : 56, padding: long ? "20px 44px" : "22px 64px", borderRadius: 999, transform: `scale(${s})`, maxWidth: 980, whiteSpace: "nowrap" }}>{tl.cta.text}</div>
     </AbsoluteFill>
   );
 };
@@ -105,6 +141,7 @@ export const Ad: React.FC<Timeline> = (tl) => {
         <Sequence key={shot.id} from={sec(shot.start, fps)} durationInFrames={Math.max(1, sec(shot.end - shot.start, fps))} name={shot.id}>
           <AbsoluteFill><Visual shot={shot} tl={tl} /></AbsoluteFill>
           {shot.overlay ? <Spine overlay={shot.overlay} coral={tl.brand.coral} navy={tl.brand.navy} /> : null}
+          {shot.labels && shot.labels.length ? <Labels labels={shot.labels} tl={tl} /> : null}
         </Sequence>
       ))}
       {tl.vo.src ? <Audio src={staticFile(tl.vo.src)} /> : null}

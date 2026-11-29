@@ -68,23 +68,27 @@ def main():
         if clip:  rec = {"kind": "video", "src": serve(clip)}
         elif frame: rec = {"kind": "image", "src": serve(frame)}
         elif fr.get("source") == "catalog": rec = {"kind": "image", "src": serve(brand_root / fr["path"])}
-        elif s["id"] == "shot-04": rec = {"kind": "card", "card": "study"}
+        elif fr.get("source") == "edit": rec = {"kind": "card", "card": fr.get("card", "blank")}
         else: rec = {"kind": "card", "card": "blank"}
+        motion = "none" if rec["kind"] == "video" else s.get("motion", sb.get("default_motion", "push"))
         rec.update({"id": s["id"], "start": round(start, 3), "end": round(end, 3), "purpose": s["purpose"],
                     "vo": s.get("vo", ""), "overlay": (sb.get("overlays") or {}).get(s["id"]),
-                    "motion": "push" if rec["kind"] != "video" else "none"})
+                    "labels": s.get("labels", []), "motion": motion})
         shots.append(rec)
 
     captions = group_words(align["words"])
     last = shots[-1]
+    # Colours, CTA and any card copy come from the storyboard; these defaults only fill gaps.
+    brand = {"navy": "#1C1C42", "coral": "#EA5F54", "cream": "#FFF5EF", "white": "#FFFFFF", "font": "Poppins", "label_font": "Caveat"}
+    brand.update(sb.get("brand_colors") or {})
+    cta = {"text": "Shop now", "start": round(last["start"] + 0.4, 3)}
+    cta.update(sb.get("cta") or {})
     tl = {"fps": 30, "width": 1080, "height": 1920, "duration": round(last["end"], 3),
           "vo": {"src": serve(out / f"{vo_stem}.mp3")},
-          "brand": {"navy": "#1C1C42", "coral": "#EA5F54", "cream": "#FFF5EF", "white": "#FFFFFF", "font": "Poppins"},
+          "brand": brand,
           "captions": captions,
-          "cta": {"text": "Shop now", "start": round(last["start"] + 0.4, 3)},
-          "study_card": {"title": "Evaluation of a maternity cushion (Ozzlo pillow) for backache and insomnia in late pregnancy",
-                         "meta": "Thomas IL, Nicklin J, Pollock H, Faulkner K · Aust N Z J Obstet Gynaecol, 1989 · PMID 2529841",
-                         "lines": ["92 women at 36 weeks completed the study.", "Lower back-pain scores in the week they used the wedge pillow.", "Significantly more felt the wedge was better for backache and sleep."]},
+          "cta": cta,
+          "study_card": sb.get("study_card") or {"title": "", "meta": "", "lines": []},
           "shots": shots}
     name = f"timeline_{tag}.json" if tag else "timeline.json"
     (out / "edit" / name).write_text(json.dumps(tl, indent=1, ensure_ascii=False))
