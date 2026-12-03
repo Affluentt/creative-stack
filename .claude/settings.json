@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/learnings_reminder.py\"",
+            "timeout": 15,
+            "statusMessage": "Checking for unpushed learnings"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/learnings_reminder.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
